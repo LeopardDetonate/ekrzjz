@@ -1,0 +1,12 @@
+.git
+.github
+venvs
+data
+artifacts
+__pycache__
+*.pyc
+.pytest_cache
+node_modules
+web/frontend/node_modules
+web/frontend/dist
+web/frontend/.vite

@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+    /* Apple Pro Monochromatic Tokens (Titanium / Obsidian / Silver) */
+    --color-bg-base: #000000;
+    --color-bg-surface: #0A0A0D;
+    --color-bg-elevated: #121216;
+    --color-bg-overlay: rgba(10, 10, 13, 0.78);
+
+    --color-border-subtle: rgba(255, 255, 255, 0.08);
+    --color-border-hover: rgba(255, 255, 255, 0.18);
+    --color-border-active: rgba(255, 255, 255, 0.32);
+
+    --color-text-display: #FFFFFF;
+    --color-text-primary: #F5F5F7;
+    --color-text-secondary: #A1A1A6;
+    --color-text-muted: #86868B;
+
+    /* Apple Functional Indicators */
+    --color-status-green: #30D158;
+    --color-status-orange: #FF9F0A;
+    --color-status-red: #FF453A;
+    --color-status-blue: #0A84FF;
+  }
+
+  body {
+    margin: 0;
+    background-color: #000000;
+    color: #F5F5F7;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    letter-spacing: -0.012em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Editorial Typography & Numbers */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .editorial-display {
+    letter-spacing: -0.038em;
+    line-height: 1.04;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .editorial-subhead {
+    letter-spacing: -0.015em;
+    line-height: 1.4;
+  }
+}
+
+@layer components {
+  /* Apple Pro & ElevenLabs Translucent Materials & Depth Surfaces */
+  .glass-panel,
+  .apple-panel {
+    background: rgba(12, 12, 16, 0.72);
+    backdrop-filter: blur(32px) saturate(190%);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.14) inset, 0 24px 60px -12px rgba(0, 0, 0, 0.9);
+  }
+
+  .glass-card,
+  .apple-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.1) inset, 0 12px 36px -6px rgba(0, 0, 0, 0.75);
+  }
+
+  .glass-card-interactive,
+  .apple-card-interactive {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.018) 100%);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.1) inset, 0 14px 36px -8px rgba(0, 0, 0, 0.8);
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .glass-card-interactive:hover,
+  .apple-card-interactive:hover {
+    transform: translateY(-2.5px);
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.22) inset, 0 28px 60px -10px rgba(0, 0, 0, 0.95);
+  }
+
+  /* Specular Top Light Hairline */
+  .specular-hairline {
+    position: relative;
+  }
+  .specular-hairline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+    pointer-events: none;
+  }
+
+  /* Tactile feedback on press (Apple WWDC 2018 spring feel) */
+  .apple-press {
+    transition: transform 120ms cubic-bezier(0.2, 0, 0, 1), opacity 120ms ease;
+  }
+  .apple-press:active {
+    transform: scale(0.965);
+    opacity: 0.92;
+  }
+
+  .glass-pill,
+  .apple-pill {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Apple Metallic Gradients (iPhone 17 Pro Titanium Aesthetics) */
+  .titanium-text-gradient {
+    background: linear-gradient(180deg, #FFFFFF 0%, #E5E5EA 45%, #8E8E93 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .silver-text-gradient,
+  .gradient-text-editorial {
+    background: linear-gradient(180deg, #FFFFFF 20%, #A1A1A6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .gradient-text-cyan,
+  .gradient-text-aurora {
+    background: linear-gradient(180deg, #FFFFFF 0%, #D2D2D7 60%, #86868B 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Bloomberg Professional & Liquid Titanium Metallic Gradients */
+  .metallic-text-lead {
+    background: linear-gradient(180deg, #FFFFFF 5%, #EBEBF2 40%, #B8B8C6 75%, #888894 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 20px rgba(255, 255, 255, 0.14));
+  }
+
+  .metallic-text-bright {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 35%, #D4D4E2 65%, #A2A2B2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 32px rgba(255, 255, 255, 0.35));
+  }
+
+  .metallic-text-smoked {
+    background: linear-gradient(180deg, #D6D6DF 0%, #9D9DAA 50%, #666672 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 14px rgba(255, 255, 255, 0.08));
+  }
+
+  /* Apple & ElevenLabs Luxury Buttons with Explicit States */
+  .apple-btn-primary {
+    background: #FFFFFF;
+    color: #000000;
+    font-weight: 600;
+    border-radius: 9999px;
+    box-shadow: 0 4px 20px 0 rgba(255, 255, 255, 0.25);
+    transition: background-color 0.15s ease, transform 0.15s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.15s ease;
+  }
+  .apple-btn-primary:hover {
+    background: #E8E8ED;
+    box-shadow: 0 6px 28px 0 rgba(255, 255, 255, 0.35);
+  }
+  .apple-btn-primary:active {
+    transform: scale(0.97);
+  }
+  .apple-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    box-shadow: none;
+    background: #48484A;
+    color: #8E8E93;
+  }
+
+  .apple-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #F5F5F7;
+    font-weight: 500;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s cubic-bezier(0.2, 0, 0, 1);
+  }
+  .apple-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .apple-btn-secondary:active {
+    transform: scale(0.97);
+  }
+  .apple-btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-color: rgba(255, 255, 255, 0.05);
+  }
+
+  /* Financial Terminal Badges */
+  .badge-terminal-green {
+    background: rgba(48, 209, 88, 0.12);
+    color: #30D158;
+    border: 1px solid rgba(48, 209, 88, 0.28);
+  }
+  .badge-terminal-red {
+    background: rgba(255, 69, 58, 0.12);
+    color: #FF453A;
+    border: 1px solid rgba(255, 69, 58, 0.28);
+  }
+  .badge-terminal-amber {
+    background: rgba(255, 159, 10, 0.12);
+    color: #FF9F0A;
+    border: 1px solid rgba(255, 159, 10, 0.28);
+  }
+  .badge-terminal-neutral {
+    background: rgba(255, 255, 255, 0.06);
+    color: #D2D2D7;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Accessible Focus States */
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* Minimalist Apple Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+/* Hidden scrollbar utility (used by header nav & segmented controls) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Reduced Motion Compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

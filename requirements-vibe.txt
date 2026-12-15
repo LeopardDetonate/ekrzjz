@@ -1,0 +1,2 @@
+# Lado agente/ejecución
+vibe-trading-ai

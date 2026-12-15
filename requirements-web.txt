@@ -1,0 +1,14 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Dependencias para la interfaz Web, API y Pipeline de QuantVibe
+fastapi>=0.110.0
+uvicorn>=0.28.0
+pydantic>=2.0.0
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.10.0
+yfinance>=0.2.40
+fire>=0.6
+tqdm>=4.66.0
+loguru>=0.7.0
+httpx>=0.27.0
+

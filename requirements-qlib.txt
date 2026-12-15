@@ -1,0 +1,6 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Lado investigación (solo Python 3.10-3.12; pyqlib no compila en 3.13+)
+pyqlib>=0.9.6
+yfinance>=0.2.40
+fire>=0.6
+mlflow<3

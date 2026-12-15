@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-09-07T19:31:42+00:00",
+  "source_model": "DemoMomentum",
+  "universe": [
+    "AAPL",
+    "AMZN",
+    "GOOGL",
+    "JPM",
+    "META",
+    "MSFT",
+    "NVDA",
+    "TSLA",
+    "V",
+    "XOM"
+  ],
+  "as_of": "2026-09-07",
+  "horizon_days": 1,
+  "signals": [
+    {
+      "instrument": "TSLA",
+      "score": 0.1343215305497553,
+      "rank": 1
+    },
+    {
+      "instrument": "AAPL",
+      "score": 0.0869758571260879,
+      "rank": 2
+    },
+    {
+      "instrument": "META",
+      "score": 0.0714523242096261,
+      "rank": 3
+    },
+    {
+      "instrument": "JPM",
+      "score": 0.0603048006804334,
+      "rank": 4
+    },
+    {
+      "instrument": "AMZN",
+      "score": 0.0291679258036521,
+      "rank": 5
+    }
+  ],
+  "metadata": {
+    "top_k": 5,
+    "horizon_days": 1,
+    "data_source": "synthetic",
+    "n_candidates": 5,
+    "test_window": [
+      "2025-01-02",
+      "2026-08-21"
+    ]
+  },
+  "checksum": "4f58b14585ac548dffb1a294a709cc4d7d39db6c054608843ec03d06a64d480a"
+}
